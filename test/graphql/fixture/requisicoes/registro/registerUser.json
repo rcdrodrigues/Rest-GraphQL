@@ -1,0 +1,8 @@
+{
+  "query": "mutation Register($username:String!, $password:String!, $favorecidos:[String!]!) { registerUser(username:$username, password:$password, favorecidos:$favorecidos) { username favorecidos saldo } }",
+  "variables": {
+    "username": "user_FIXME",
+    "password": "123456",
+    "favorecidos": ["joao"]
+  }
+}
