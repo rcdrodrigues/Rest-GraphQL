@@ -1,7 +1,7 @@
 const request = require('supertest');
 const { expect } = require('chai');
 const app = require('../../../app');
-const loginData = require('../fixture/requisicoes/login/postLogin.json');
+const  = require('../fixture/requisicoes/login/postLogin.json');
 
 describe('Login', () => {
   it('Deve fazer login com credenciais válidas', async () => {

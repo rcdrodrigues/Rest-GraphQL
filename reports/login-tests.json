@@ -1,0 +1,429 @@
+{
+  "stats": {
+    "suites": 7,
+    "tests": 11,
+    "passes": 7,
+    "pending": 0,
+    "failures": 4,
+    "start": "2025-10-08T22:36:26.778Z",
+    "end": "2025-10-08T22:36:27.047Z",
+    "duration": 269,
+    "testsRegistered": 11,
+    "passPercent": 63.63636363636363,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "8a1d518d-8527-412b-aa5a-e9fa7d175da9",
+      "title": "",
+      "fullFile": "",
+      "file": "",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "9610486c-d2b1-44d1-8bca-53d7ea3616df",
+          "title": "GraphQL - loginUser",
+          "fullFile": "C:\\Users\\origi\\Documents\\Mentoria_QA\\projetos\\Rest-GraphQL\\test\\graphql\\external\\login.external.test.js",
+          "file": "\\test\\graphql\\external\\login.external.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve logar com sucesso",
+              "fullTitle": "GraphQL - loginUser Deve logar com sucesso",
+              "timedOut": false,
+              "duration": 27,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const res = await request(GRAPHQL_URL)\n    .post('')\n    .send(loginBody);\nexpect(res.status).to.equal(200);\nexpect(res.body).to.not.have.property('errors');\nexpect(res.body.data.loginUser.token).to.be.a('string');\nexpect(res.body.data.loginUser).to.have.property('token');\nexpect(res.body.data.loginUser.user?.username || loginBody.variables.username)\n    .to.equal(loginBody.variables.username);",
+              "err": {
+                "message": "AggregateError [ECONNREFUSED]: ",
+                "estack": "AggregateError [ECONNREFUSED]: \n    at internalConnectMultiple (node:net:1139:18)\n    at afterConnectMultiple (node:net:1714:7)",
+                "diff": null
+              },
+              "uuid": "a5affe07-d284-4d3c-8c4a-e97852268019",
+              "parentUUID": "9610486c-d2b1-44d1-8bca-53d7ea3616df",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "a5affe07-d284-4d3c-8c4a-e97852268019"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 27,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 10000
+        },
+        {
+          "uuid": "ed79efbf-d2f0-4434-842c-dcc8d91bbafa",
+          "title": "Registro - GraphQL",
+          "fullFile": "C:\\Users\\origi\\Documents\\Mentoria_QA\\projetos\\Rest-GraphQL\\test\\graphql\\external\\register.external.test.js",
+          "file": "\\test\\graphql\\external\\register.external.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve registrar um usuário com sucesso",
+              "fullTitle": "Registro - GraphQL Deve registrar um usuário com sucesso",
+              "timedOut": false,
+              "duration": 3,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const body = usuarioUnico();\nconst res = await request(GRAPHQL_URL).post('').send(body);\nexpect(res.status).to.equal(200);\nexpect(res.body).to.not.have.property('errors');\nconst user = res.body.data.registerUser;\nexpect(user.username).to.equal(body.variables.username);\nexpect(user.favorecidos).to.be.an('array');\nexpect(user).to.have.property('saldo', 10000);",
+              "err": {
+                "message": "AggregateError [ECONNREFUSED]: ",
+                "estack": "AggregateError [ECONNREFUSED]: \n    at internalConnectMultiple (node:net:1139:18)\n    at afterConnectMultiple (node:net:1714:7)",
+                "diff": null
+              },
+              "uuid": "a0d02475-e8bf-408a-a26b-a9512c28777b",
+              "parentUUID": "ed79efbf-d2f0-4434-842c-dcc8d91bbafa",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve retornar erro ao tentar fazer cadastro duplicado",
+              "fullTitle": "Registro - GraphQL Deve retornar erro ao tentar fazer cadastro duplicado",
+              "timedOut": false,
+              "duration": 2,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const body = usuarioUnico();\nawait request(GRAPHQL_URL).post('').send(body).expect(200);\nconst dup = await request(GRAPHQL_URL).post('').send(body);\n\nexpect(dup.status).to.equal(200);\nexpect(dup.body).to.have.property('errors');",
+              "err": {
+                "message": "AggregateError [ECONNREFUSED]: ",
+                "estack": "AggregateError [ECONNREFUSED]: \n    at internalConnectMultiple (node:net:1139:18)\n    at afterConnectMultiple (node:net:1714:7)",
+                "diff": null
+              },
+              "uuid": "e36ec90e-f183-42d9-a0e3-36cc458ee7f5",
+              "parentUUID": "ed79efbf-d2f0-4434-842c-dcc8d91bbafa",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "a0d02475-e8bf-408a-a26b-a9512c28777b",
+            "e36ec90e-f183-42d9-a0e3-36cc458ee7f5"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 5,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 10000
+        },
+        {
+          "uuid": "10a55245-0bfb-406c-aef2-dc47c9adf19e",
+          "title": "Login",
+          "fullFile": "C:\\Users\\origi\\Documents\\Mentoria_QA\\projetos\\Rest-GraphQL\\test\\rest\\controller\\login.controller.test.js",
+          "file": "\\test\\rest\\controller\\login.controller.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve fazer login com credenciais válidas",
+              "fullTitle": "Login Deve fazer login com credenciais válidas",
+              "timedOut": false,
+              "duration": 51,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const res = await request(app)\n  .post('/users/login')\n  .send(loginData);\nexpect(res.status).to.equal(200);\nexpect(res.body).to.have.property('token').that.is.a('string');\nexpect(res.body).to.have.nested.property('user.username', loginData.username);",
+              "err": {},
+              "uuid": "751a4f2c-55d1-41b9-8ace-ffcaf2c27019",
+              "parentUUID": "10a55245-0bfb-406c-aef2-dc47c9adf19e",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve falhar com senha incorreta",
+              "fullTitle": "Login Deve falhar com senha incorreta",
+              "timedOut": false,
+              "duration": 31,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const res = await request(app)\n  .post('/users/login')\n  .send({ ...loginData, password: 'senha_errada' });\nexpect(res.status).to.be.oneOf([400, 401]);",
+              "err": {},
+              "uuid": "219be3b9-624e-470e-aacd-e066cdb2e22e",
+              "parentUUID": "10a55245-0bfb-406c-aef2-dc47c9adf19e",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve falhar se houver campos vazios",
+              "fullTitle": "Login Deve falhar se houver campos vazios",
+              "timedOut": false,
+              "duration": 9,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const res = await request(app)\n  .post('/users/login')\n  .send({});\nexpect(res.status).to.equal(400);",
+              "err": {},
+              "uuid": "80c5f77a-1862-41af-9c15-24a3a3a286cd",
+              "parentUUID": "10a55245-0bfb-406c-aef2-dc47c9adf19e",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "751a4f2c-55d1-41b9-8ace-ffcaf2c27019",
+            "219be3b9-624e-470e-aacd-e066cdb2e22e",
+            "80c5f77a-1862-41af-9c15-24a3a3a286cd"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 91,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 10000
+        },
+        {
+          "uuid": "0b5a1f35-e8b8-4422-8e40-0166b48e6977",
+          "title": "Transfers",
+          "fullFile": "C:\\Users\\origi\\Documents\\Mentoria_QA\\projetos\\Rest-GraphQL\\test\\rest\\controller\\transfers.controller.test.js",
+          "file": "\\test\\rest\\controller\\transfers.controller.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve permitir realizar transferências (201)",
+              "fullTitle": "Transfers Deve permitir realizar transferências (201)",
+              "timedOut": false,
+              "duration": 47,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const resLogin = await request(app)\n .post('/users/login')\n .send(loginData);\nexpect(resLogin.status).to.equal(200);\nconst token = resLogin.body.token;\nexpect(token).to.be.a('string');\n\nconst resTransfer = await request(app)\n  .post('/transfers')                         \n  .set('Authorization', `Bearer ${token}`)    \n  .send({\n    from: loginData.username,                 \n    to: 'priscila',                           \n    value: 100                                \n  });\n\n   \nexpect(resTransfer.status).to.equal(201);\nexpect(resTransfer.body).to.be.an('object');\nexpect(resTransfer.body).to.include.all.keys('from', 'to', 'value');\nexpect(resTransfer.body.from).to.equal(loginData.username);\nexpect(resTransfer.body.to).to.equal('priscila');\nexpect(resTransfer.body.value).to.be.a('number').and.equal(100);",
+              "err": {},
+              "uuid": "32249940-e23a-4fdf-87f0-2091fd76d527",
+              "parentUUID": "0b5a1f35-e8b8-4422-8e40-0166b48e6977",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "32249940-e23a-4fdf-87f0-2091fd76d527"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 47,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 10000
+        },
+        {
+          "uuid": "ef5d1115-8bf6-44e2-8c79-e878e5701dbc",
+          "title": "Listar ",
+          "fullFile": "C:\\Users\\origi\\Documents\\Mentoria_QA\\projetos\\Rest-GraphQL\\test\\rest\\controller\\transfers.get.controller.test.js",
+          "file": "\\test\\rest\\controller\\transfers.get.controller.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Listar transferências retornar (200)",
+              "fullTitle": "Listar  Listar transferências retornar (200)",
+              "timedOut": false,
+              "duration": 2,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const res = await request(app)\n    .post('/transfers')\n    .set(LoginData);\nexpect(res.status).to.equal(200);\nexpect(res.body).to.be.an('array');",
+              "err": {
+                "message": "ReferenceError: LoginData is not defined",
+                "estack": "ReferenceError: LoginData is not defined\n    at Context.<anonymous> (test\\rest\\controller\\transfers.get.controller.test.js:11:18)\n    at process.processImmediate (node:internal/timers:485:21)",
+                "diff": null
+              },
+              "uuid": "2173f2ed-d634-43aa-a14a-a237f687262a",
+              "parentUUID": "ef5d1115-8bf6-44e2-8c79-e878e5701dbc",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "2173f2ed-d634-43aa-a14a-a237f687262a"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 2,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 10000
+        },
+        {
+          "uuid": "4e77ed51-b9c2-417c-900c-4283c6f34721",
+          "title": "Listar usuários",
+          "fullFile": "C:\\Users\\origi\\Documents\\Mentoria_QA\\projetos\\Rest-GraphQL\\test\\rest\\controller\\users.controller.test.js",
+          "file": "\\test\\rest\\controller\\users.controller.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve retornar 200 quando listar usuários",
+              "fullTitle": "Listar usuários Deve retornar 200 quando listar usuários",
+              "timedOut": false,
+              "duration": 13,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const res = await request (process.env.BASE_URL_REST)\n   .get('/users')\n   expect(res.status).to.equal(200);\n   expect(Array.isArray(res.body)).to.equal(true);\n   expect(res.body.length).to.be.greaterThan(0);\n               \n   expect(res.body[0]).to.have.property('username').that.is.a('string');\n   expect(res.body[0]).to.have.property('favorecidos').that.is.an('array');\n   expect(res.body[0]).to.have.property('saldo').that.is.a('number');",
+              "err": {},
+              "uuid": "07ef1a3e-63cc-41ee-bf06-a8e1758358f4",
+              "parentUUID": "4e77ed51-b9c2-417c-900c-4283c6f34721",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "07ef1a3e-63cc-41ee-bf06-a8e1758358f4"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 13,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 10000
+        },
+        {
+          "uuid": "883de210-b72b-4cfc-b430-bbac18ae40ab",
+          "title": "Registro",
+          "fullFile": "C:\\Users\\origi\\Documents\\Mentoria_QA\\projetos\\Rest-GraphQL\\test\\rest\\external\\register.external.test.js",
+          "file": "\\test\\rest\\external\\register.external.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve registrar um novo usuário com sucesso",
+              "fullTitle": "Registro Deve registrar um novo usuário com sucesso",
+              "timedOut": false,
+              "duration": 34,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const body = criarUsuario();\nconst res = await request(BASE_URL)\n    .post('/users/register')\n    .send(body);\nexpect(res.status).to.equal(201);\nexpect(res.body).to.have.property('username', body.username);\nexpect(res.body).to.have.property('favorecidos').that.is.an('array');\nexpect(res.body).to.have.property('saldo', 10000);",
+              "err": {},
+              "uuid": "5f5e93c3-4c1c-4726-8989-992092d13aec",
+              "parentUUID": "883de210-b72b-4cfc-b430-bbac18ae40ab",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve retornar erro ao tentar cadastrar usuário duplicado",
+              "fullTitle": "Registro Deve retornar erro ao tentar cadastrar usuário duplicado",
+              "timedOut": false,
+              "duration": 32,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const body = criarUsuario();\nawait request(BASE_URL)\n    .post('/users/register')\n    .send(body)\n    .expect(201);\nconst res = await request(BASE_URL)\n    .post('/users/register')\n    .send(body);\n    \nexpect(res.status).to.equal(400);",
+              "err": {},
+              "uuid": "7ade76aa-a9a3-4309-b4eb-94d2c8033365",
+              "parentUUID": "883de210-b72b-4cfc-b430-bbac18ae40ab",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "5f5e93c3-4c1c-4726-8989-992092d13aec",
+            "7ade76aa-a9a3-4309-b4eb-94d2c8033365"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 66,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 10000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 10000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.4"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "login-tests",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "reports",
+        "reportFilename": "login-tests"
+      },
+      "version": "6.3.0"
+    }
+  }
+}
