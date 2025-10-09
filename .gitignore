@@ -2,3 +2,5 @@ node_modules/
 mochawesome-report/
 .envreports/
 mochawesome-report/
+reports/
+mochawesome-report/
